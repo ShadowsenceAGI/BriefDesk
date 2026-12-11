@@ -1,7 +1,7 @@
 # BriefDesk
 
-**本地优先、零外部依赖的多源智能工作汇报与跨周期记忆工作台**  
-*A local-first, zero-dependency multi-source work reporting & mechanical-memory workspace.*
+**自动收集你平时的聊天、文档和工作记录，不用自己翻历史，一键生成各种工作报告。**  
+*Automatically collect your daily chats, docs, and work trails locally — and turn them into weekly, monthly, quarterly, or annual reports in one click.*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-3776AB.svg)](https://www.python.org/)
@@ -9,58 +9,44 @@
 
 ---
 
-## 核心理念
+## 为什么做这个工具？
 
-1. **确定性优先（Deterministic First）**：数字、实体、时间窗口与主语归属全部由规则与 SQL 可复算产出；大模型（LLM）为可选项，仅负责语义降噪、叙事提炼与局部改写。
-2. **三层证据可回链（3-Layer Traceability）**：汇报正文保持高信息密度、去修辞、无日期流水；每条结论均可展开三层证据（过程时间线 / 原始记录 / 数据记录）。
-3. **失败显式可观测（Explicit Failures）**：任何采集源认证失效、CLI 未安装、权限受限或解析失败均显式记录与提示，绝不静默降级为 0。
-4. **本地优先与合规边界（Local-First & Compliant）**：全部数据存储于本地 SQLite，仅通过官方开放 CLI / MCP 或用户主动授权的本地目录采集，不逆向、不上传隐私数据。
+每次到周五写周报、月底写总结、年底写述职，最头疼的往往不是“没干活”，而是**想不起来干了啥**：
 
----
+- 聊过的事散在飞书、钉钉、企微、微信里
+- 写过的方案、纪要躺在本地文件夹和云文档里
+- 提交过的代码、提过的 PR 和任务散在 Git、GitHub、Jira 里
+- 翻一圈历史记录，拼半天还容易漏掉重要产出，或者把上周没收尾的事忘干净
 
-## 核心能力
-
-- **开放 CLI / MCP 多源采集引擎**：内置统一连接器协议（`BaseConnector` + 声明式 JSON 配方 + MCP 桥接），开箱支持：
-  - **协同办公**：飞书 `lark-cli`、钉钉 `dws`、企业微信 `wecom-cli`、POPO `popo-cli`、Google Workspace `gws`、Microsoft 365 `m365`、IMAP 邮箱 `himalaya`
-  - **研发与项目**：本地多仓库 `git`、GitHub `gh`、GitLab `glab`、Jira/Confluence `acli`、Linear `linear`
-  - **知识库与本地轨迹**：Notion `ntn`、Todoist `td`、本地知识库增量扫描（`mtime` 感知）、浏览器历史定向提取、微信合规导出解析、AI 编程代理会话日志、文字/语音速记自动回填
-- **实体关系图谱与跨源任务账本**：自动对齐跨源实体与别名，构建实体关系边与统一任务状态机。
-- **周 / 月 / 季 / 年四级多周期汇总**：支持任意时间窗口滑动回溯，自动追踪上期未闭环事项（Carryover）。
-- **极简交互与局部精修**：主界面直达可编辑汇报视图 + Chat Bar 速记/问答 + 槽位澄清 + 段落级局部重生成（支持撤销）+ 零外链独立 HTML 导出。
+**BriefDesk 想解决的就是这件事**：平时你照常工作，它帮你把这些零散记录收拢在自己电脑上；要交报告的时候，选个时间范围，直接帮你整理好一份干净、有条理、有据可查的工作报告。
 
 ---
 
-## 项目结构
+## 它能帮你做什么？
 
-```text
-BriefDesk/
-├── backend/              # 零依赖 HTTP API 服务、SQLite 时间链路存储、脱敏演示数据
-├── connectors/           # 多源开放 CLI / MCP / 本地增量采集器
-│   ├── adapters/         # Tier 0 协同与研发 CLI 适配器（lark/dws/wecom/popo/gh/git 等）
-│   ├── drivers/          # 通用子进程驱动、声明式 JSON CLI 驱动、MCP 桥接驱动
-│   ├── recipes/          # 零代码 JSON 扩展配方（gws/m365/glab/acli/linear/notion 等）
-│   ├── local_kb/         # 本地文件夹增量扫描（基于 mtime + SHA-256 去重）
-│   ├── browser/          # Chrome / Edge 历史记录主题定向提取
-│   ├── wechat_local/     # 微信合规导出记录与附件解析
-│   └── quick_note/       # 文字速记 / 群聊粘贴结构化解析
-├── pipeline/             # 原始记录归一化、实体图谱与跨源任务账本抽取
-├── engine/               # 多周期汇总、质量门禁 Checker、反馈闭环、LLM 客户端、HTML 导出
-├── web/                  # 原生 HTML/CSS/JS 前端工作台（无构建步骤）
-├── tests/                # 端到端自动化验证测试
-├── docs/                 # 架构设计文档（docs/ARCHITECTURE.md）
-├── .env.example          # 环境变量配置模板
-└── start.sh              # 一键启动脚本
-```
+- **多处工作记录自动汇总**：通过各平台官方 CLI / MCP 或本地目录，自动把聊天、文档、任务、日历、代码提交汇总到一起；也支持随手速记、直接粘贴群聊记录补录。
+- **周报 / 月报 / 季报 / 年终总结一键切换**：时间范围随便拉，跨月、跨季度照样能回溯；上个周期没闭环的事项会自动带到本期，不容易遗漏。
+- **每条内容都有出处，不瞎编**：先基于真实记录做归类统计，点开任意一条结论都能回看对应的原始记录；大模型只是可选项（用于帮着过滤差旅/闲聊噪音、润色表达和问答），**不配 API Key 也能完整使用**。
+- **改报告像聊天一样简单**：觉得某段太啰嗦、想把重点项目置顶、或者临时补一条进展，在底部输入框直接说就行，改完不满意支持一键撤销，确认后可导出独立 HTML 文件直接分享。
+- **数据只存在你本地，开箱即用**：全部记录保存在本地 SQLite，纯 Python 标准库实现，**不用 `pip install` 任何第三方依赖**，也不上传你的工作隐私。
+
+---
+
+## 支持接入哪些来源？
+
+- **日常办公协同**：飞书（`lark-cli`）、钉钉（`dws`）、企业微信（`wecom-cli`）、POPO（`popo-cli`）、Google Workspace（`gws`）、Microsoft 365（`m365`）、通用邮箱（`himalaya`）
+- **研发与项目管理**：本地 Git 仓库、GitHub（`gh`）、GitLab（`glab`）、Jira / Confluence（`acli`）、Linear（`linear`）
+- **个人知识与日常轨迹**：Notion（`ntn`）、Todoist（`td`）、本地工作文件夹（按修改时间增量扫描）、Chrome / Edge 浏览记录（按主题筛选）、微信合规导出记录、AI 编程工具会话日志、文字速记
+
+> 没装某个 CLI 或某个平台登录过期了，界面会直接提示你，不会悄悄漏数据。
 
 ---
 
 ## 快速开始
 
-### 环境要求
+只要电脑上有 **Python 3.8+** 就能直接跑，不需要安装任何第三方依赖。
 
-- **Python 3.8+**（纯标准库实现，**无需安装任何第三方 pip 依赖**）
-
-### 1. 克隆仓库
+### 1. 下载代码
 
 ```bash
 git clone https://github.com/ShadowsenceAGI/BriefDesk.git
@@ -69,43 +55,60 @@ cd BriefDesk
 
 ### 2. 配置环境变量（可选）
 
-不配置任何 API Key 也可以直接以**纯规则模式**启动并体验完整功能。如需启用大模型语义降噪与问答增强，复制模板并填入密钥：
+不配置也能直接启动体验。如果想接入大模型帮忙做降噪总结和问答，复制一份配置模板填入 API Key 即可：
 
 ```bash
 cp .env.example .env
-# 编辑 .env，填入 BRIEF_DESK_LLM_API_KEY 等配置（或在启动后的 Web 界面中直接配置）
+# 在 .env 中填入你的 API Key（也可以启动后直接在网页设置里填写）
 ```
 
-### 3. 启动服务
+### 3. 启动
 
 ```bash
 ./start.sh
-# 或指定端口：
+# 指定端口：
 ./start.sh 8234
-# 或直接通过 Python 启动：
+# 或直接用 Python 运行：
 python3 backend/server.py
 ```
 
-启动后在浏览器访问：`http://127.0.0.1:8234`
+启动后浏览器打开：`http://127.0.0.1:8234`
 
 ---
 
 ## 环境变量说明
 
-所有环境与密钥配置均通过环境变量或根目录 `.env` 文件读取（`.env` 已在 `.gitignore` 中排除）：
+所有配置均通过环境变量或根目录 `.env` 读取（`.env` 已在 `.gitignore` 中忽略，不会被提交）：
 
 | 变量名 | 默认值 | 说明 |
 |---|---|---|
-| `BRIEFDESK_HOST` | `127.0.0.1` | 本地 HTTP 服务监听地址 |
-| `BRIEFDESK_PORT` | `8234` | 本地 HTTP 服务端口 |
-| `BRIEFDESK_DATA_DIR` | `./data` | 本地数据存储目录 |
-| `BRIEFDESK_DB_PATH` | `./data/report_v2.db` | SQLite 数据库文件路径 |
+| `BRIEFDESK_HOST` | `127.0.0.1` | 本地服务监听地址 |
+| `BRIEFDESK_PORT` | `8234` | 本地服务端口 |
+| `BRIEFDESK_DATA_DIR` | `./data` | 本地数据目录 |
+| `BRIEFDESK_DB_PATH` | `./data/report_v2.db` | SQLite 数据库路径 |
 | `BRIEF_DESK_LLM_PROVIDER` | `deepseek` | 大模型服务商（`deepseek` / `openai` / `qwen` / `doubao` / `ollama` / `custom`） |
 | `BRIEF_DESK_LLM_API_KEY` | *(空)* | 大模型 API Key（也兼容 `DEEPSEEK_API_KEY` / `OPENAI_API_KEY` / `LLM_API_KEY`） |
 | `BRIEF_DESK_LLM_BASE_URL` | `https://api.deepseek.com/v1` | OpenAI 兼容接口地址 |
 | `BRIEF_DESK_LLM_MODEL` | `deepseek-chat` | 模型名称 |
-| `BRIEFDESK_PROJECT_ALIASES_JSON` | *(空)* | 可选：自定义项目别名关键词映射 JSON，如 `{"项目A":["关键词1","关键词2"]}` |
+| `BRIEFDESK_PROJECT_ALIASES_JSON` | *(空)* | 可选：自定义项目别名映射 JSON，如 `{"项目A":["关键词1","关键词2"]}` |
 | `BRIEFDESK_NOISE_GROUP_KEYWORDS` | *(空)* | 可选：逗号分隔的非工作群过滤关键词 |
+
+---
+
+## 目录一览
+
+```text
+BriefDesk/
+├── backend/       # 本地 HTTP 服务、SQLite 存储与演示数据
+├── connectors/    # 各平台 CLI / MCP / 本地目录与速记采集器
+├── pipeline/      # 原始记录整理、实体关系与跨源任务提取
+├── engine/        # 报告汇总、规则校验、局部改写、LLM 客户端与 HTML 导出
+├── web/           # 原生前端界面（无需编译打包）
+├── tests/         # 端到端测试
+├── docs/          # 架构设计说明（docs/ARCHITECTURE.md）
+├── .env.example   # 环境变量模板
+└── start.sh       # 一键启动脚本
+```
 
 ---
 
@@ -115,16 +118,11 @@ python3 backend/server.py
 python3 tests/test_e2e.py
 ```
 
-看到 `ALL_E2E_ASSERTIONS_PASSED` 即表示端到端核心链路（汇报汇总、4/4 质量门禁、速记去重、局部反馈与撤销、本地知识库增量扫描、CLI 生态探测、实体图谱、多周期汇总、独立 HTML 导出）全部通过。
+看到 `ALL_E2E_ASSERTIONS_PASSED` 即表示核心流程全部通过。
 
 ---
 
-## 架构文档
+## 更多文档与开源协议
 
-详细的六层解耦架构与多源连接器设计请参阅 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
-
----
-
-## 开源协议
-
-本项目基于 [MIT License](LICENSE) 开源。
+- 详细技术架构见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- 本项目采用 [MIT License](LICENSE) 开源
