@@ -1,0 +1,29 @@
+{
+  "id": "linear_cli",
+  "name": "Linear Agent CLI",
+  "platform": "Linear",
+  "category": "code_pm",
+  "tier": 1,
+  "binary": "linear",
+  "capabilities": ["task", "doc"],
+  "repo_url": "https://github.com/linear/linear",
+  "install_hint": "npm install -g linear-agent-cli",
+  "auth_hint": "linear auth login",
+  "streams": [
+    {
+      "name": "my_issues",
+      "record_kind": "task",
+      "args": ["issue", "list", "--mine", "--json"],
+      "field_map": {
+        "external_id": "identifier",
+        "occurred_at": "updatedAt",
+        "title": "title",
+        "body": "description",
+        "container_name": "project.name",
+        "url": "url",
+        "status": "state.name",
+        "due_at": "dueDate"
+      }
+    }
+  ]
+}

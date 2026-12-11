@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Local runtime & private user data (never commit)
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+data/raw/
+data/exports/
+data/imports/
+config.local.json
+.env
+.env.*
+!.env.example
+
+# Dist & logs
+dist/
+*.log
+*.tar.gz
+*.zip
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

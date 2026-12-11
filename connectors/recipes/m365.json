@@ -1,0 +1,26 @@
+{
+  "id": "m365_cli",
+  "name": "CLI for Microsoft 365 (m365)",
+  "platform": "Microsoft 365 (Teams / Outlook / Planner)",
+  "category": "mail_cal",
+  "tier": 1,
+  "binary": "m365",
+  "capabilities": ["message", "email", "calendar", "task", "doc"],
+  "repo_url": "https://github.com/pnp/cli-microsoft365",
+  "install_hint": "npm install -g @pnp/cli-microsoft365",
+  "auth_hint": "m365 login",
+  "auth_check_args": ["status", "-o", "json"],
+  "streams": [
+    {
+      "name": "todo_tasks",
+      "record_kind": "task",
+      "args": ["todo", "task", "list", "-o", "json"],
+      "field_map": {
+        "external_id": "id",
+        "occurred_at": "lastModifiedDateTime",
+        "title": "title",
+        "status": "status"
+      }
+    }
+  ]
+}

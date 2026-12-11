@@ -1,0 +1,26 @@
+{
+  "id": "himalaya_cli",
+  "name": "Himalaya 通用邮件 CLI",
+  "platform": "IMAP/SMTP 通用邮箱（网易/腾讯/阿里/Exchange/Gmail）",
+  "category": "mail_cal",
+  "tier": 1,
+  "binary": "himalaya",
+  "capabilities": ["email"],
+  "repo_url": "https://github.com/pimalaya/himalaya",
+  "install_hint": "brew install himalaya",
+  "auth_hint": "himalaya account configure",
+  "streams": [
+    {
+      "name": "sent_mail",
+      "record_kind": "email",
+      "args": ["envelope", "list", "--folder", "Sent", "--output", "json", "--page-size", "30"],
+      "field_map": {
+        "external_id": "id",
+        "occurred_at": "date",
+        "title": "subject",
+        "body": "subject",
+        "actor_name": "from.name"
+      }
+    }
+  ]
+}

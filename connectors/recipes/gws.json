@@ -1,0 +1,28 @@
+{
+  "id": "gws_cli",
+  "name": "Google Workspace CLI (gws)",
+  "platform": "Google Workspace",
+  "category": "mail_cal",
+  "tier": 1,
+  "binary": "gws",
+  "capabilities": ["email", "calendar", "doc", "task"],
+  "repo_url": "https://github.com/googleworkspace/cli",
+  "install_hint": "npm install -g @googleworkspace/cli",
+  "auth_hint": "gws auth login",
+  "streams": [
+    {
+      "name": "calendar_events",
+      "record_kind": "meeting",
+      "args": ["calendar", "events", "list", "--params", "{\"calendarId\":\"primary\",\"timeMin\":\"{start_date}T00:00:00Z\",\"timeMax\":\"{end_date}T23:59:59Z\"}"],
+      "items_path": "items",
+      "field_map": {
+        "external_id": "id",
+        "occurred_at": "start.dateTime",
+        "title": "summary",
+        "body": "description",
+        "actor_name": "organizer.email",
+        "url": "htmlLink"
+      }
+    }
+  ]
+}

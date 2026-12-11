@@ -1,0 +1,30 @@
+{
+  "id": "acli",
+  "name": "Atlassian CLI (Jira / Confluence)",
+  "platform": "Atlassian Jira & Confluence",
+  "category": "code_pm",
+  "tier": 1,
+  "binary": "acli",
+  "capabilities": ["task", "doc"],
+  "repo_url": "https://developer.atlassian.com/cloud/acli/",
+  "install_hint": "brew tap atlassian/homebrew-acli && brew install acli",
+  "auth_hint": "acli jira auth login --web",
+  "streams": [
+    {
+      "name": "my_issues",
+      "record_kind": "task",
+      "args": ["jira", "workitem", "search", "--jql", "assignee = currentUser() AND updated >= '{start_date}'", "--json"],
+      "items_path": "issues",
+      "field_map": {
+        "external_id": "key",
+        "occurred_at": "fields.updated",
+        "title": "fields.summary",
+        "body": "fields.summary",
+        "actor_name": "fields.assignee.displayName",
+        "container_name": "fields.project.name",
+        "status": "fields.status.name",
+        "due_at": "fields.duedate"
+      }
+    }
+  ]
+}

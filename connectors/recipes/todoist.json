@@ -1,0 +1,27 @@
+{
+  "id": "todoist_cli",
+  "name": "Todoist Official CLI (td)",
+  "platform": "Todoist",
+  "category": "knowledge",
+  "tier": 2,
+  "binary": "td",
+  "capabilities": ["task"],
+  "repo_url": "https://github.com/Doist/todoist-cli",
+  "install_hint": "npm install -g @todoist/cli",
+  "auth_hint": "td auth login",
+  "streams": [
+    {
+      "name": "tasks",
+      "record_kind": "task",
+      "args": ["task", "list", "--json"],
+      "field_map": {
+        "external_id": "id",
+        "occurred_at": "created_at",
+        "title": "content",
+        "body": "description",
+        "due_at": "due.date",
+        "url": "url"
+      }
+    }
+  ]
+}

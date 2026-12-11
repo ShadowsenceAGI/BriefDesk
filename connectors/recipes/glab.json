@@ -1,0 +1,46 @@
+{
+  "id": "glab_cli",
+  "name": "GitLab CLI (glab)",
+  "platform": "GitLab",
+  "category": "code_pm",
+  "tier": 1,
+  "binary": "glab",
+  "capabilities": ["code_change", "task", "review"],
+  "repo_url": "https://gitlab.com/gitlab-org/cli",
+  "install_hint": "brew install glab",
+  "auth_hint": "glab auth login",
+  "auth_check_args": ["auth", "status"],
+  "streams": [
+    {
+      "name": "merged_mrs",
+      "record_kind": "code_change",
+      "args": ["mr", "list", "--author=@me", "--state=merged", "-F", "json"],
+      "field_map": {
+        "external_id": "iid",
+        "occurred_at": "merged_at",
+        "title": "title",
+        "body": "description",
+        "actor_name": "author.name",
+        "container_name": "references.full",
+        "url": "web_url",
+        "status": "state"
+      }
+    },
+    {
+      "name": "assigned_issues",
+      "record_kind": "task",
+      "args": ["issue", "list", "--assignee=@me", "-F", "json"],
+      "field_map": {
+        "external_id": "iid",
+        "occurred_at": "updated_at",
+        "title": "title",
+        "body": "description",
+        "actor_name": "author.name",
+        "container_name": "references.full",
+        "url": "web_url",
+        "status": "state",
+        "due_at": "due_date"
+      }
+    }
+  ]
+}

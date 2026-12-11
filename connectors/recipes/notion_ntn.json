@@ -1,0 +1,26 @@
+{
+  "id": "notion_ntn",
+  "name": "Notion Official CLI (ntn)",
+  "platform": "Notion",
+  "category": "knowledge",
+  "tier": 1,
+  "binary": "ntn",
+  "capabilities": ["doc", "task"],
+  "repo_url": "https://www.notion.so/developers",
+  "install_hint": "npm install -g @notionhq/cli",
+  "auth_hint": "ntn login",
+  "streams": [
+    {
+      "name": "recent_pages",
+      "record_kind": "doc",
+      "args": ["search", "--json"],
+      "items_path": "results",
+      "field_map": {
+        "external_id": "id",
+        "occurred_at": "last_edited_time",
+        "title": "title",
+        "url": "url"
+      }
+    }
+  ]
+}
